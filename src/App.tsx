@@ -602,9 +602,9 @@ const DEFAULT_VOICE_PROFILE = {
   geminiVoice: 'Kore',
   speedPreset: 'clear',
   elevenApiKey: '',
-  elevenModel: 'eleven_multilingual_v2',
-  elevenVoiceId: 'EXAVITQu4vr4xnSDxMaL',
-  elevenStability: 0.58,
+  elevenModel: 'eleven_v3',
+  elevenVoiceId: 'Xb7hH8MSUJpSbSDYk0k2',
+  elevenStability: 0.5,
   elevenSimilarity: 0.78,
   approved: false,
   approvedAt: null
@@ -781,7 +781,7 @@ async function synthesizeElevenLabsEstonian(text, profile, useServerProxy = fals
       let detail = '';
       try {
         const errJson = await proxyRes.json();
-        detail = errJson?.error || '';
+        detail = errJson?.error || errJson?.details || '';
       } catch {
         // Ignore parse error
       }
