@@ -1,6 +1,5 @@
 // Vercel Serverless Function: /api/tts
-// Låser upp din ElevenLabs API-nyckel (ELEVENLABS_API_KEY i Vercel)
-// för emelie@aaspere.se och emelie@aaspere.com (även vid PIN-inloggning).
+// VIKTIGT: Denna fil måste ligga i roten av ditt GitHub-repo: api/tts.js (bredvid package.json, INTE i src/)
 
 const ALLOWED_EMAILS = [
   'emelie@aaspere.se',
@@ -33,10 +32,12 @@ export default async function handler(req, res) {
   const apiKey = getServerApiKey();
 
   if (req.method === 'GET') {
-    const email = req.query?.email || '';
+    const urlObj = new URL(req.url || '/api/tts', 'http://localhost');
+    const email = req.query?.email || urlObj.searchParams.get('email') || '';
+    const isVoicesReq = req.query?.voices === '1' || urlObj.searchParams.get('voices') === '1';
     const authorized = isAuthorizedEmail(email);
 
-    if (req.query?.voices === '1') {
+    if (isVoicesReq) {
       if (!authorized || !apiKey) {
         return res.status(403).json({ error: 'Ej behörig eller API-nyckel saknas i Vercel.' });
       }
