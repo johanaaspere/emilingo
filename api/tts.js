@@ -1,11 +1,20 @@
 // Vercel Serverless Function: /api/tts
-// VIKTIGT: Denna fil måste ligga i roten av ditt GitHub-repo: api/tts.js (bredvid package.json, INTE i src/)
+// Låser upp din ElevenLabs API-nyckel (ELEVENLABS_API_KEY i Vercel)
+// för emelie@aaspere.se och emelie@aaspere.com.
 
 const ALLOWED_EMAILS = [
   'emelie@aaspere.se',
   'emelie@aaspere.com',
   'emelieaasperese',
   'emelieaasperecom'
+];
+
+// Aktiva standardröster i ElevenLabs (fallback om kontot inte har äldre arkiverade röster)
+const FALLBACK_VOICE_IDS = [
+  'Xb7hH8MSUJpSbSDYk0k2', // Alice
+  'cgSgspJ2msm6clMCkdW9', // Jessica
+  'pFZP5JQG7iQjIQuC4Bku', // Lily
+  'JBFqnCBsd6RMkjVDRZzb'  // George
 ];
 
 function isAuthorizedEmail(email) {
@@ -17,7 +26,32 @@ function getServerApiKey() {
     process.env.ELEVENLABS_API_KEY ||
     process.env.VITE_ELEVENLABS_API_KEY ||
     ''
-  ).trim();
+  )
+    .trim()
+    .replace(/^["']|["']$/g, '');
+}
+
+// eleven_v3 kräver diskreta stability-värden: 0.0 (Creative), 0.5 (Natural), 1.0 (Robust)
+function normalizeStabilityForModel(stability, modelId) {
+  const num = typeof stability === 'number' && !Number.isNaN(stability) ? stability : 0.5;
+  if (modelId === 'eleven_v3') {
+    if (num < 0.25) return 0.0;
+    if (num > 0.75) return 1.0;
+    return 0.5;
+  }
+  return Math.min(1, Math.max(0, num));
+}
+
+function extractElevenErrorMessage(rawText, status) {
+  try {
+    const parsed = JSON.parse(rawText);
+    if (typeof parsed?.detail?.message === 'string') return parsed.detail.message;
+    if (typeof parsed?.detail === 'string') return parsed.detail;
+    if (typeof parsed?.error === 'string') return parsed.error;
+  } catch {
+    // Ej JSON
+  }
+  return `ElevenLabs svarade ${status}`;
 }
 
 export default async function handler(req, res) {
@@ -46,7 +80,8 @@ export default async function handler(req, res) {
           headers: { 'xi-api-key': apiKey }
         });
         if (!vRes.ok) {
-          return res.status(vRes.status).json({ error: `ElevenLabs svarade ${vRes.status}` });
+          const errRaw = await vRes.text();
+          return res.status(vRes.status).json({ error: extractElevenErrorMessage(errRaw, vRes.status) });
         }
         const vData = await vRes.json();
         return res.status(200).json({ voices: vData.voices || [] });
@@ -59,8 +94,8 @@ export default async function handler(req, res) {
       configured: Boolean(apiKey) && authorized,
       hasServerKey: Boolean(apiKey),
       authorized,
-      defaultVoiceId: process.env.ELEVENLABS_VOICE_ID || 'EXAVITQu4vr4xnSDxMaL',
-      defaultModel: process.env.ELEVENLABS_MODEL || 'eleven_multilingual_v2'
+      defaultVoiceId: process.env.ELEVENLABS_VOICE_ID || FALLBACK_VOICE_IDS[0],
+      defaultModel: process.env.ELEVENLABS_MODEL || 'eleven_v3'
     });
   }
 
@@ -83,14 +118,25 @@ export default async function handler(req, res) {
       return res.status(400).json({ error: 'Text saknas.' });
     }
 
-    const voiceId = (body.voiceId || process.env.ELEVENLABS_VOICE_ID || 'EXAVITQu4vr4xnSDxMaL').trim();
-    const requestedModel = (body.modelId || process.env.ELEVENLABS_MODEL || 'eleven_multilingual_v2').trim();
-    const stability = typeof body.stability === 'number' ? body.stability : 0.58;
+    let voiceId = (body.voiceId || process.env.ELEVENLABS_VOICE_ID || FALLBACK_VOICE_IDS[0]).trim();
+    const requestedModel = (body.modelId || process.env.ELEVENLABS_MODEL || 'eleven_v3').trim();
+    const rawStability = typeof body.stability === 'number' ? body.stability : 0.5;
     const similarity = typeof body.similarity === 'number' ? body.similarity : 0.78;
 
-    const callEleven = async (modelToUse) => {
+    const callEleven = async (targetVoiceId, modelToUse) => {
+      const safeStability = normalizeStabilityForModel(rawStability, modelToUse);
+      const voiceSettings =
+        modelToUse === 'eleven_v3'
+          ? { stability: safeStability, similarity_boost: similarity }
+          : {
+              stability: safeStability,
+              similarity_boost: similarity,
+              style: 0.2,
+              use_speaker_boost: true
+            };
+
       return fetch(
-        `https://api.elevenlabs.io/v1/text-to-speech/${encodeURIComponent(voiceId)}`,
+        `https://api.elevenlabs.io/v1/text-to-speech/${encodeURIComponent(targetVoiceId)}`,
         {
           method: 'POST',
           headers: {
@@ -101,26 +147,50 @@ export default async function handler(req, res) {
           body: JSON.stringify({
             text,
             model_id: modelToUse,
-            voice_settings: {
-              stability,
-              similarity_boost: similarity,
-              style: 0.25,
-              use_speaker_boost: true
-            }
+            voice_settings: voiceSettings
           })
         }
       );
     };
 
-    let elevenRes = await callEleven(requestedModel);
+    // 1. Försök med vald röst och vald modell
+    let elevenRes = await callEleven(voiceId, requestedModel);
+
+    // 2. Om vald modell (t.ex. eleven_v3) ger 400/422, prova eleven_multilingual_v2
     if (!elevenRes.ok && requestedModel !== 'eleven_multilingual_v2') {
-      elevenRes = await callEleven('eleven_multilingual_v2');
+      elevenRes = await callEleven(voiceId, 'eleven_multilingual_v2');
+    }
+
+    // 3. Om Voice ID:t var arkiverat/ogiltigt (400/404), hämta automatiskt första tillgängliga röst på kontot
+    if (!elevenRes.ok && (elevenRes.status === 400 || elevenRes.status === 404)) {
+      try {
+        const voicesRes = await fetch('https://api.elevenlabs.io/v1/voices', {
+          headers: { 'xi-api-key': apiKey }
+        });
+        if (voicesRes.ok) {
+          const vJson = await voicesRes.json();
+          const available = Array.isArray(vJson.voices) ? vJson.voices : [];
+          const picked =
+            available.find(v => FALLBACK_VOICE_IDS.includes(v.voice_id)) ||
+            available[0];
+          if (picked?.voice_id && picked.voice_id !== voiceId) {
+            voiceId = picked.voice_id;
+            elevenRes = await callEleven(voiceId, requestedModel);
+            if (!elevenRes.ok && requestedModel !== 'eleven_multilingual_v2') {
+              elevenRes = await callEleven(voiceId, 'eleven_multilingual_v2');
+            }
+          }
+        }
+      } catch {
+        // Fortsätt till felhantering nedan
+      }
     }
 
     if (!elevenRes.ok) {
       const errText = await elevenRes.text();
+      const friendlyMsg = extractElevenErrorMessage(errText, elevenRes.status);
       return res.status(elevenRes.status).json({
-        error: `ElevenLabs svarade ${elevenRes.status}`,
+        error: friendlyMsg,
         details: errText
       });
     }
