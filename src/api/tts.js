@@ -1,8 +1,13 @@
 // Vercel Serverless Function: /api/tts
 // Låser upp din ElevenLabs API-nyckel (ELEVENLABS_API_KEY i Vercel)
-// för emelie@aaspere.se och emelie@aaspere.com.
+// för emelie@aaspere.se och emelie@aaspere.com (även vid PIN-inloggning).
 
-const ALLOWED_EMAILS = ['emelie@aaspere.se', 'emelie@aaspere.com'];
+const ALLOWED_EMAILS = [
+  'emelie@aaspere.se',
+  'emelie@aaspere.com',
+  'emelieaasperese',
+  'emelieaasperecom'
+];
 
 function isAuthorizedEmail(email) {
   return ALLOWED_EMAILS.includes(String(email || '').trim().toLowerCase());
