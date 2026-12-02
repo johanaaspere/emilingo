@@ -35,7 +35,12 @@ import {
 // ============================================================================
 
 const APP_ID = typeof __app_id !== 'undefined' ? __app_id : 'tere-estonian-app';
-const ALLOWED_EMELIE_EMAILS = ['emelie@aaspere.se', 'emelie@aaspere.com'];
+const ALLOWED_EMELIE_EMAILS = [
+  'emelie@aaspere.se',
+  'emelie@aaspere.com',
+  'emelieaasperese',
+  'emelieaasperecom'
+];
 
 function isAuthorizedEmelie(email) {
   return ALLOWED_EMELIE_EMAILS.includes(String(email || '').trim().toLowerCase());
@@ -764,6 +769,7 @@ async function synthesizeElevenLabsEstonian(text, profile, useServerProxy = fals
     return URL.createObjectURL(audioBlob);
   }
 
+  // 2. Annars använder vi Vercels säkra /api/tts-endpoint när Emelie är inloggad
   if (useServerProxy) {
     const proxyRes = await fetchWithRetry('/api/tts', {
       method: 'POST',
@@ -780,6 +786,11 @@ async function synthesizeElevenLabsEstonian(text, profile, useServerProxy = fals
         // Ignore parse error
       }
       throw new Error(detail || `Serverröst svarade ${proxyRes.status}`);
+    }
+
+    const contentType = (proxyRes.headers.get('content-type') || '').toLowerCase();
+    if (!contentType.includes('audio') && !contentType.includes('octet-stream')) {
+      throw new Error('API_ROUTE_MISSING');
     }
 
     const audioBlob = await proxyRes.blob();
@@ -1045,7 +1056,9 @@ function useEstonianVoice(userEmail = '') {
           } catch {
             setLoadingId(null);
             setUsingBrowserFallback(true);
-            if (elevenError === 'SERVER_KEY_MISSING') {
+            if (elevenError === 'API_ROUTE_MISSING') {
+              setErrorMsg('OBS: Filen api/tts.js saknas i ditt GitHub-repo — lägg in den så startar ElevenLabs direkt.');
+            } else if (elevenError === 'SERVER_KEY_MISSING') {
               setErrorMsg('OBS: ELEVENLABS_API_KEY saknas i Vercel Environment Variables — spelar webbläsarröst under tiden.');
             } else if (elevenError) {
               setErrorMsg(`ElevenLabs (${elevenError}) — spelar reservröst under tiden.`);
@@ -6194,7 +6207,17 @@ export default function App() {
   const [syncState, setSyncState] = useState('local');
   const lastSyncedSigRef = useRef('');
 
-  const activeUserEmail = (user && !user.isAnonymous && user.email) || loggedInEmail || '';
+  const activeUserEmail = useMemo(() => {
+    const candidates = [
+      user && !user.isAnonymous ? user.email : '',
+      loggedInEmail,
+      displayName,
+      cloudHandle
+    ].filter(Boolean);
+    const matched = candidates.find(c => isAuthorizedEmelie(c));
+    return matched || candidates[0] || '';
+  }, [user, loggedInEmail, displayName, cloudHandle]);
+
   const voice = useEstonianVoice(activeUserEmail);
 
   useEffect(() => {
@@ -6365,6 +6388,16 @@ export default function App() {
   const handlePinAccountSignedIn = (handle, name, loadedProgress) => {
     setCloudHandle(handle);
     setDisplayName(name);
+    const emailCandidate = [name, handle].find(v => isAuthorizedEmelie(v) || String(v || '').includes('@')) || '';
+    if (emailCandidate) {
+      const cleanEmail = emailCandidate.trim().toLowerCase();
+      setLoggedInEmail(cleanEmail);
+      try {
+        window.localStorage.setItem('tere_user_email', cleanEmail);
+      } catch {
+        // Ignore
+      }
+    }
     try {
       window.localStorage.setItem('tere_cloud_handle', handle);
       window.localStorage.setItem('tere_display_name', name);
