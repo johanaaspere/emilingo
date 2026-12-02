@@ -27,7 +27,6 @@ export default async function handler(req, res) {
 
   const apiKey = getServerApiKey();
 
-  // 1. Statuskontroll & röstlista (GET /api/tts?check=1&email=... eller ?voices=1&email=...)
   if (req.method === 'GET') {
     const email = req.query?.email || '';
     const authorized = isAuthorizedEmail(email);
@@ -108,8 +107,6 @@ export default async function handler(req, res) {
     };
 
     let elevenRes = await callEleven(requestedModel);
-
-    // Om eleven_v3 inte stöds på kontot/rösten, prova automatiskt eleven_multilingual_v2
     if (!elevenRes.ok && requestedModel !== 'eleven_multilingual_v2') {
       elevenRes = await callEleven('eleven_multilingual_v2');
     }
