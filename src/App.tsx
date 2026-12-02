@@ -1,6 +1,6 @@
 tere_app.jsx
 ```react
-@ts-nocheck
+// @ts-nocheck
 import React, { useState, useEffect, useRef, useMemo, useCallback } from 'react';
 import {
   Sparkles, Compass, Layers, BookOpen, MessageCircle,
