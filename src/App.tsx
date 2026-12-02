@@ -1,5 +1,3 @@
-tere_app.jsx
-```react
 // @ts-nocheck
 import React, { useState, useEffect, useRef, useMemo, useCallback } from 'react';
 import {
@@ -167,7 +165,7 @@ function playSound(type = 'tap', muted = false) {
 // ============================================================================
 
 const TERE_GLASS_STYLES = `
-  @import url('[https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&display=swap](https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&display=swap)');
+  @import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&display=swap');
 
   .tere-glass-root {
     font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'SF Pro Display', 'Segoe UI', sans-serif;
@@ -270,7 +268,7 @@ function getAuroraGlass(intensity = 72, elevated = false, variant = 'fusion') {
 
 function PaasuMascot({ className = 'w-12 h-12', mood = 'happy' }) {
   return (
-    <svg viewBox="0 0 80 80" className={className} fill="none" xmlns="[http://www.w3.org/2000/svg](http://www.w3.org/2000/svg)" aria-hidden="true">
+    <svg viewBox="0 0 80 80" className={className} fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
       <defs>
         <linearGradient id="paasuBodyGrad" x1="12" y1="10" x2="68" y2="70" gradientUnits="userSpaceOnUse">
           <stop offset="0%" stopColor="#0284C7" />
@@ -673,7 +671,7 @@ async function fetchWithRetry(url, options, maxRetries = 2) {
 
 async function synthesizeGeminiEstonian(text, voiceName, slowStyle = false) {
   const apiKey = "";
-  const apiUrl = `[https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash-preview-tts:generateContent?key=$](https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash-preview-tts:generateContent?key=$){apiKey}`;
+  const apiUrl = `https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash-preview-tts:generateContent?key=${apiKey}`;
 
   const analysis = analyzeEstonianPronunciation(text);
   const tempoCue = slowStyle
@@ -738,7 +736,7 @@ async function synthesizeElevenLabsEstonian(text, profile, useServerProxy = fals
   };
 
   if (apiKey) {
-    const apiUrl = `[https://api.elevenlabs.io/v1/text-to-speech/$](https://api.elevenlabs.io/v1/text-to-speech/$){encodeURIComponent(cleanVoiceId)}`;
+    const apiUrl = `https://api.elevenlabs.io/v1/text-to-speech/${encodeURIComponent(cleanVoiceId)}`;
     const response = await fetchWithRetry(apiUrl, {
       method: 'POST',
       headers: {
@@ -984,7 +982,7 @@ function useEstonianVoice(userEmail = '') {
     setErrorMsg(null);
     try {
       const res = key
-        ? await fetch('[https://api.elevenlabs.io/v1/voices](https://api.elevenlabs.io/v1/voices)', { headers: { 'xi-api-key': key } })
+        ? await fetch('https://api.elevenlabs.io/v1/voices', { headers: { 'xi-api-key': key } })
         : await fetch(`/api/tts?voices=1&email=${encodeURIComponent(normalizedEmail)}`);
       if (!res.ok) throw new Error(`ElevenLabs svarade ${res.status}`);
       const data = await res.json();
@@ -1153,7 +1151,7 @@ function SpeakButtons({ text, voice, size = 'md', showSlow = true, idPrefix = ''
         title={`Lyssna (${voice?.activeLabel || 'AI'})`}
       >
         {isLoadingNorm ? (
-          <Loader2 className="w-3.5 h-3.5 animate-spin"/>
+          <Loader2 className="w-3.5 h-3.5 animate-spin" />
         ) : isPlayingNorm ? (
           <span className="flex items-end gap-0.5 h-3 w-3.5 justify-center">
             {[0, 120, 240, 80].map((delay, i) => (
@@ -1165,7 +1163,7 @@ function SpeakButtons({ text, voice, size = 'md', showSlow = true, idPrefix = ''
             ))}
           </span>
         ) : (
-          <Volume2 className="w-3.5 h-3.5"/>
+          <Volume2 className="w-3.5 h-3.5" />
         )}
         <span>{isLoadingNorm ? 'Laddar...' : isPlayingNorm ? 'Spelar' : 'Lyssna'}</span>
       </button>
@@ -1184,7 +1182,7 @@ function SpeakButtons({ text, voice, size = 'md', showSlow = true, idPrefix = ''
           }`}
           title="Spela långsamt (0.74x)"
         >
-          {isLoadingSlow ? <Loader2 className="w-3 h-3 animate-spin"/> : <span>0.74x</span>}
+          {isLoadingSlow ? <Loader2 className="w-3 h-3 animate-spin" /> : <span>0.74x</span>}
         </button>
       )}
     </div>
@@ -3263,7 +3261,7 @@ function MobileInstallModal({ isOpen, onClose, hasElevenAccess }) {
   const modalGlass = getAuroraGlass(88, true, 'smoke');
   const boxGlass = getAuroraGlass(72, false, 'fusion');
 
-  const currentUrl = typeof window !== 'undefined' ? window.location.href : '[https://emilingoo.vercel.app](https://emilingoo.vercel.app)';
+  const currentUrl = typeof window !== 'undefined' ? window.location.href : 'https://emilingoo.vercel.app';
 
   const handleCopyUrl = () => {
     try {
@@ -3288,7 +3286,7 @@ function MobileInstallModal({ isOpen, onClose, hasElevenAccess }) {
         <div className="flex items-start justify-between gap-3 pb-3 border-b border-white/15">
           <div className="flex items-center gap-3">
             <div className="w-11 h-11 rounded-2xl bg-sky-500/25 border border-sky-300/45 flex items-center justify-center text-sky-200">
-              <Smartphone className="w-5 h-5"/>
+              <Smartphone className="w-5 h-5" />
             </div>
             <div>
               <div className="text-xs font-medium text-sky-300">iPhone • iPad • Android</div>
@@ -3302,13 +3300,13 @@ function MobileInstallModal({ isOpen, onClose, hasElevenAccess }) {
             onClick={onClose}
             className="glass-btn p-2 rounded-xl bg-white/10 hover:bg-white/20 text-slate-200"
           >
-            <X className="w-5 h-5"/>
+            <X className="w-5 h-5" />
           </button>
         </div>
 
         <div style={boxGlass} className="rounded-2xl p-4 space-y-2.5">
           <div className="text-sm font-semibold text-white flex items-center gap-2">
-            <Globe className="w-4 h-4 text-sky-300"/>
+            <Globe className="w-4 h-4 text-sky-300" />
             <span>1. Öppna länken på din mobil eller iPad</span>
           </div>
           <div className="flex items-center gap-2 pt-1">
@@ -3331,7 +3329,7 @@ function MobileInstallModal({ isOpen, onClose, hasElevenAccess }) {
         <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
           <div style={boxGlass} className="rounded-2xl p-4 space-y-2">
             <div className="text-xs font-semibold text-amber-200 flex items-center gap-1.5">
-              <Share className="w-4 h-4"/> På iPhone & iPad (Safari)
+              <Share className="w-4 h-4" /> På iPhone & iPad (Safari)
             </div>
             <ol className="text-xs text-slate-200 space-y-1.5 list-decimal list-inside leading-relaxed">
               <li>Tryck på <strong className="text-white font-medium">Dela-ikonen</strong> (fyrkant med pil uppåt).</li>
@@ -3342,7 +3340,7 @@ function MobileInstallModal({ isOpen, onClose, hasElevenAccess }) {
 
           <div style={boxGlass} className="rounded-2xl p-4 space-y-2">
             <div className="text-xs font-semibold text-emerald-200 flex items-center gap-1.5">
-              <Home className="w-4 h-4"/> På Android (Chrome)
+              <Home className="w-4 h-4" /> På Android (Chrome)
             </div>
             <ol className="text-xs text-slate-200 space-y-1.5 list-decimal list-inside leading-relaxed">
               <li>Tryck på <strong className="text-white font-medium">tre prickar (⋮)</strong> uppe till höger.</li>
@@ -3432,7 +3430,7 @@ function WelcomeLandingPage({
       <header className="relative z-20 px-4 sm:px-6 pt-[max(1rem,env(safe-area-inset-top))]">
         <div style={heroGlass} className="max-w-5xl mx-auto rounded-3xl px-4 sm:px-6 py-3 flex items-center justify-between gap-3">
           <div className="flex items-center gap-3">
-            <PaasuMascot className="w-10 h-10 shrink-0" mood="cool"/>
+            <PaasuMascot className="w-10 h-10 shrink-0" mood="cool" />
             <div>
               <div className="text-lg font-semibold tracking-tight text-white leading-none glass-crisp">
                 Tere!
@@ -3449,7 +3447,7 @@ function WelcomeLandingPage({
               onClick={onOpenMobileGuide}
               className="glass-btn px-3 py-2 rounded-2xl bg-white/10 hover:bg-white/18 border border-white/20 text-xs font-medium text-sky-100 inline-flex items-center gap-1.5 touch-manipulation"
             >
-              <Smartphone className="w-3.5 h-3.5 text-sky-300"/>
+              <Smartphone className="w-3.5 h-3.5 text-sky-300" />
               <span className="hidden sm:inline">Mobil & iPad</span>
             </button>
 
@@ -3458,7 +3456,7 @@ function WelcomeLandingPage({
               onClick={onOpenAuth}
               className="glass-btn px-3 py-2 rounded-2xl bg-white/10 hover:bg-white/18 border border-white/20 text-xs font-medium text-white inline-flex items-center gap-1.5 touch-manipulation"
             >
-              {isLoggedInPersonal ? <Cloud className="w-3.5 h-3.5 text-emerald-300"/> : <LogIn className="w-3.5 h-3.5 text-amber-300"/>}
+              {isLoggedInPersonal ? <Cloud className="w-3.5 h-3.5 text-emerald-300" /> : <LogIn className="w-3.5 h-3.5 text-amber-300" />}
               <span>{isLoggedInPersonal ? accountLabel : 'Logga in'}</span>
             </button>
 
@@ -3503,13 +3501,13 @@ function WelcomeLandingPage({
                 onClick={onEnterApp}
                 className="glass-btn glass-btn-auto-sheen px-6 py-4 rounded-2xl bg-gradient-to-r from-sky-400 via-cyan-300 to-emerald-300 text-slate-950 font-medium text-sm flex items-center gap-2.5 shadow-[0_14px_34px_rgba(56,189,248,0.45)] border border-white/75 touch-manipulation"
               >
-                <Play className="w-4 h-4 fill-current"/>
+                <Play className="w-4 h-4 fill-current" />
                 <span>
                   {completedCount > 1
                     ? `Fortsätt lära dig (${completedCount}/${totalLessons} klara)`
                     : 'Börja lära dig gratis'}
                 </span>
-                <ArrowRight className="w-4 h-4"/>
+                <ArrowRight className="w-4 h-4" />
               </button>
 
               <button
@@ -3517,20 +3515,20 @@ function WelcomeLandingPage({
                 onClick={onOpenMobileGuide}
                 className="glass-btn px-5 py-4 rounded-2xl bg-white/10 hover:bg-white/18 border border-white/25 text-white font-medium text-sm inline-flex items-center gap-2 touch-manipulation"
               >
-                <Smartphone className="w-4 h-4 text-sky-300"/>
+                <Smartphone className="w-4 h-4 text-sky-300" />
                 <span>Installera på mobil & iPad</span>
               </button>
             </div>
 
             <div className="flex flex-wrap items-center gap-4 pt-2 text-xs text-slate-300">
               <span className="flex items-center gap-1.5">
-                <CheckCircle2 className="w-4 h-4 text-emerald-300"/> 12 enheter & 36 lektioner
+                <CheckCircle2 className="w-4 h-4 text-emerald-300" /> 12 enheter & 36 lektioner
               </span>
               <span className="flex items-center gap-1.5">
-                <CheckCircle2 className="w-4 h-4 text-emerald-300"/> Fungerar på iPhone, iPad & dator
+                <CheckCircle2 className="w-4 h-4 text-emerald-300" /> Fungerar på iPhone, iPad & dator
               </span>
               <span className="flex items-center gap-1.5">
-                <CheckCircle2 className="w-4 h-4 text-emerald-300"/> {xp} XP inspelat
+                <CheckCircle2 className="w-4 h-4 text-emerald-300" /> {xp} XP inspelat
               </span>
             </div>
           </div>
@@ -3539,14 +3537,14 @@ function WelcomeLandingPage({
             <div style={heroGlass} className="rounded-3xl p-5 sm:p-6 space-y-4">
               <div className="flex items-center justify-between">
                 <span className="text-xs font-medium text-amber-200 flex items-center gap-1.5">
-                  <Sparkles className="w-4 h-4"/> Testa uttalet direkt
+                  <Sparkles className="w-4 h-4" /> Testa uttalet direkt
                 </span>
                 <button
                   type="button"
                   onClick={onOpenVoiceStudio}
                   className="text-xs text-sky-300 hover:underline flex items-center gap-1"
                 >
-                  {voice.profile.approved ? <Lock className="w-3 h-3 text-emerald-300"/> : <Volume2 className="w-3 h-3"/>}
+                  {voice.profile.approved ? <Lock className="w-3 h-3 text-emerald-300" /> : <Volume2 className="w-3 h-3" />}
                   <span>{voice.activeLabel}</span>
                 </button>
               </div>
@@ -3573,7 +3571,7 @@ function WelcomeLandingPage({
                   <span className="text-[11px] font-medium px-2.5 py-0.5 rounded-full bg-sky-500/25 text-sky-200">
                     {activeDemo.badge}
                   </span>
-                  <SpeakButtons idPrefix="welcome-demo::" size="sm" text="{activeDemo.et}" voice="{voice}"/>
+                  <SpeakButtons text={activeDemo.et} voice={voice} size="sm" idPrefix="welcome-demo::" />
                 </div>
 
                 <div>
@@ -3581,7 +3579,7 @@ function WelcomeLandingPage({
                   <div className="text-xs text-slate-300 mt-0.5">{activeDemo.sv}</div>
                 </div>
 
-                <PronunciationGuideBadge compact text="{activeDemo.et}"/>
+                <PronunciationGuideBadge text={activeDemo.et} compact />
                 <div className="text-xs text-amber-200">💡 {activeDemo.tip}</div>
               </div>
 
@@ -3597,7 +3595,7 @@ function WelcomeLandingPage({
                 className="glass-btn w-full py-3 rounded-2xl bg-white/12 hover:bg-white/20 border border-white/25 text-xs font-medium text-white flex items-center justify-center gap-2"
               >
                 <span>Gå vidare till hela lärstigen (Enhet 1–12)</span>
-                <ChevronRight className="w-4 h-4"/>
+                <ChevronRight className="w-4 h-4" />
               </button>
             </div>
           </div>
@@ -3630,7 +3628,7 @@ function WelcomeLandingPage({
             return (
               <div key={feat.title} style={heroGlass} className="rounded-3xl p-4 sm:p-5 space-y-2.5">
                 <div className="w-9 h-9 rounded-2xl bg-sky-500/25 border border-sky-300/40 flex items-center justify-center text-sky-200">
-                  <Icon className="w-4 h-4"/>
+                  <Icon className="w-4 h-4" />
                 </div>
                 <h2 className="text-sm font-semibold text-white">{feat.title}</h2>
                 <p className="text-xs text-slate-300 leading-relaxed">{feat.desc}</p>
@@ -3747,7 +3745,7 @@ function VoiceSettingsModal({ isOpen, onClose, voice, micEnabled, onToggleMic })
                 ? 'bg-emerald-500/25 border-emerald-300/50 text-emerald-200'
                 : 'bg-sky-500/25 border-sky-300/45 text-sky-200'
             }`}>
-              {locked ? <ShieldCheck className="w-5 h-5"/> : <Volume2 className="w-5 h-5"/>}
+              {locked ? <ShieldCheck className="w-5 h-5" /> : <Volume2 className="w-5 h-5" />}
             </div>
             <div>
               <div className="flex flex-wrap items-center gap-2">
@@ -3773,7 +3771,7 @@ function VoiceSettingsModal({ isOpen, onClose, voice, micEnabled, onToggleMic })
             onClick={onClose}
             className="glass-btn p-2 rounded-xl bg-white/10 hover:bg-white/20 text-slate-200"
           >
-            <X className="w-5 h-5"/>
+            <X className="w-5 h-5" />
           </button>
         </div>
 
@@ -3788,12 +3786,12 @@ function VoiceSettingsModal({ isOpen, onClose, voice, micEnabled, onToggleMic })
             <div className="text-sm font-medium text-white flex items-center gap-2">
               {locked ? (
                 <>
-                  <Lock className="w-4 h-4 text-emerald-300"/>
+                  <Lock className="w-4 h-4 text-emerald-300" />
                   <span>Ditt godkända estniska uttal är låst & sparat</span>
                 </>
               ) : (
                 <>
-                  <Unlock className="w-4 h-4 text-amber-300"/>
+                  <Unlock className="w-4 h-4 text-amber-300" />
                   <span>Testa rösterna nedan och lås din favorit</span>
                 </>
               )}
@@ -3812,7 +3810,7 @@ function VoiceSettingsModal({ isOpen, onClose, voice, micEnabled, onToggleMic })
                 onClick={voice.unlockProfile}
                 className="glass-btn px-4 py-2.5 rounded-2xl bg-white/12 hover:bg-white/20 border border-white/25 text-xs font-medium text-white inline-flex items-center gap-1.5"
               >
-                <Unlock className="w-3.5 h-3.5"/> Lås upp
+                <Unlock className="w-3.5 h-3.5" /> Lås upp
               </button>
             ) : (
               <button
@@ -3820,7 +3818,7 @@ function VoiceSettingsModal({ isOpen, onClose, voice, micEnabled, onToggleMic })
                 onClick={voice.approveAndLock}
                 className="glass-btn glass-btn-auto-sheen px-4 py-2.5 rounded-2xl bg-gradient-to-r from-emerald-400 to-teal-300 text-slate-950 font-medium text-xs border border-white/70 shadow-[0_8px_22px_rgba(16,185,129,0.4)] inline-flex items-center gap-1.5"
               >
-                <Lock className="w-3.5 h-3.5"/> Godkänn & Lås uttal
+                <Lock className="w-3.5 h-3.5" /> Godkänn & Lås uttal
               </button>
             )}
           </div>
@@ -3881,7 +3879,7 @@ function VoiceSettingsModal({ isOpen, onClose, voice, micEnabled, onToggleMic })
                       >
                         <div className="text-xs font-medium text-white flex items-center justify-between">
                           <span>{v.label}</span>
-                          {active && <Check className="w-3.5 h-3.5 text-sky-200"/>}
+                          {active && <Check className="w-3.5 h-3.5 text-sky-200" />}
                         </div>
                         <div className="text-[11px] text-slate-300 mt-0.5">{v.desc}</div>
                       </button>
@@ -3892,7 +3890,7 @@ function VoiceSettingsModal({ isOpen, onClose, voice, micEnabled, onToggleMic })
             ) : (
               <div style={cardGlass} className="p-3.5 rounded-2xl space-y-2.5">
                 <div className="text-xs font-medium text-amber-200 flex items-center gap-1.5">
-                  <Key className="w-3.5 h-3.5"/> ElevenLabs-koppling
+                  <Key className="w-3.5 h-3.5" /> ElevenLabs-koppling
                 </div>
                 {voice.isEmelie && (
                   <div className="p-2.5 rounded-xl bg-emerald-500/20 border border-emerald-300/40 text-[11px] text-emerald-100">
@@ -3930,7 +3928,7 @@ function VoiceSettingsModal({ isOpen, onClose, voice, micEnabled, onToggleMic })
                   disabled={voice.fetchingVoices}
                   className="glass-btn px-3 py-1.5 rounded-xl bg-white/12 hover:bg-white/20 text-xs font-medium text-amber-100 inline-flex items-center gap-1.5"
                 >
-                  <RefreshCw ${voice.fetchingVoices ''}`} 'animate-spin' : ? className="{`w-3.5" h-3.5/>
+                  <RefreshCw className={`w-3.5 h-3.5 ${voice.fetchingVoices ? 'animate-spin' : ''}`} />
                   <span>{voice.fetchingVoices ? 'Hämtar röster...' : 'Hämta mina ElevenLabs-röster'}</span>
                 </button>
                 {voice.elevenVoices.length > 0 && (
@@ -3994,9 +3992,9 @@ function VoiceSettingsModal({ isOpen, onClose, voice, micEnabled, onToggleMic })
                     </div>
                     <div className="text-xs text-slate-300 mt-0.5">{item.sv}</div>
                   </div>
-                  <SpeakButtons idPrefix="modal-test::" size="sm" text="{item.et}" voice="{voice}"/>
+                  <SpeakButtons text={item.et} voice={voice} size="sm" idPrefix="modal-test::" />
                 </div>
-                <PronunciationGuideBadge compact text="{item.et}"/>
+                <PronunciationGuideBadge text={item.et} compact />
               </div>
             ))}
           </div>
@@ -4006,7 +4004,7 @@ function VoiceSettingsModal({ isOpen, onClose, voice, micEnabled, onToggleMic })
           <div className="flex flex-wrap items-center justify-between gap-2">
             <div>
               <div className="text-sm font-medium text-white flex items-center gap-2">
-                <Mic className="w-4 h-4 text-sky-300"/> Mikrofon & Talövningar
+                <Mic className="w-4 h-4 text-sky-300" /> Mikrofon & Talövningar
               </div>
               <p className="text-xs text-slate-300">
                 Aktivera uttalsövningar i lektioner, Uttalsstudion och Pääsu AI.
@@ -4286,7 +4284,7 @@ function AuthAccountModal({
             onClick={onClose}
             className="glass-btn p-2 rounded-xl bg-white/10 hover:bg-white/20 text-slate-200"
           >
-            <X className="w-5 h-5"/>
+            <X className="w-5 h-5" />
           </button>
         </div>
 
@@ -4301,7 +4299,7 @@ function AuthAccountModal({
                   {displayName || loggedInEmail || cloudHandle || user?.email}
                 </div>
                 <div className="text-xs text-emerald-300 flex items-center gap-1 mt-0.5">
-                  <Cloud className="w-3.5 h-3.5"/>
+                  <Cloud className="w-3.5 h-3.5" />
                   {isAuthorizedEmelie(loggedInEmail || user?.email)
                     ? 'ElevenLabs-röst upplåst & framsteg sparade'
                     : syncState === 'saving'
@@ -4319,7 +4317,7 @@ function AuthAccountModal({
               }}
               className="glass-btn w-full py-2.5 rounded-xl bg-rose-500/25 hover:bg-rose-500/35 border border-rose-300/45 text-xs font-medium text-rose-100 flex items-center justify-center gap-2"
             >
-              <LogOut className="w-4 h-4"/> Logga ut
+              <LogOut className="w-4 h-4" /> Logga ut
             </button>
           </div>
         ) : (
@@ -4394,7 +4392,7 @@ function AuthAccountModal({
                   disabled={busy}
                   className="glass-btn w-full py-3 rounded-2xl bg-gradient-to-r from-sky-400 to-cyan-300 text-slate-950 font-medium text-sm flex items-center justify-center gap-2 shadow-lg"
                 >
-                  {mode === 'register' ? <UserPlus className="w-4 h-4"/> : <LogIn className="w-4 h-4"/>}
+                  {mode === 'register' ? <UserPlus className="w-4 h-4" /> : <LogIn className="w-4 h-4" />}
                   <span>{busy ? 'Synkar...' : mode === 'register' ? 'Skapa konto & spara' : 'Logga in'}</span>
                 </button>
               </form>
@@ -4425,7 +4423,7 @@ function AuthAccountModal({
                   disabled={busy}
                   className="glass-btn w-full py-3 rounded-2xl bg-gradient-to-r from-sky-400 to-cyan-300 text-slate-950 font-medium text-sm flex items-center justify-center gap-2 shadow-lg"
                 >
-                  <Mail className="w-4 h-4"/>
+                  <Mail className="w-4 h-4" />
                   <span>{busy ? 'Arbetar...' : mode === 'register' ? 'Registrera e-post' : 'Logga in med e-post'}</span>
                 </button>
               </form>
@@ -4632,7 +4630,7 @@ function SurpriseVibeModal({
       >
         <div className="p-5 sm:p-6 border-b border-white/15 flex items-center justify-between gap-3">
           <div className="flex items-center gap-3">
-            <PaasuMascot className="w-12 h-12 shrink-0" mood="cool"/>
+            <PaasuMascot className="w-12 h-12 shrink-0" mood="cool" />
             <div>
               <div className="text-xs font-medium text-amber-300">
                 🎁 Hemlig Överraskning • Telliskivi Edition
@@ -4645,7 +4643,7 @@ function SurpriseVibeModal({
             onClick={onClose}
             className="glass-btn p-2 rounded-xl bg-white/10 hover:bg-white/20 text-white"
           >
-            <X className="w-5 h-5"/>
+            <X className="w-5 h-5" />
           </button>
         </div>
 
@@ -4678,7 +4676,7 @@ function SurpriseVibeModal({
                   <span className="text-xs font-medium px-2.5 py-1 rounded-full bg-fuchsia-500/25 border border-fuchsia-300/40 text-fuchsia-100">
                     Tallinn-titel: {currentCard.badge}
                   </span>
-                  <SpeakButtons idPrefix="surprise-spin::" size="sm" text="{currentCard.et}" voice="{voice}"/>
+                  <SpeakButtons text={currentCard.et} voice={voice} size="sm" idPrefix="surprise-spin::" />
                 </div>
                 <div className="text-2xl font-semibold text-sky-200">"{currentCard.et}"</div>
                 <div className="text-xs text-amber-200">Ordagrant: {currentCard.literal}</div>
@@ -4693,7 +4691,7 @@ function SurpriseVibeModal({
                 onClick={handleSpin}
                 className="glass-btn w-full py-3.5 rounded-2xl bg-gradient-to-r from-sky-400 via-cyan-300 to-amber-300 text-slate-950 font-medium text-sm flex items-center justify-center gap-2 shadow-lg touch-manipulation"
               >
-                <Shuffle ${spinning ''}`} 'animate-spin' : ? className="{`w-4" h-4/>
+                <Shuffle className={`w-4 h-4 ${spinning ? 'animate-spin' : ''}`} />
                 <span>{spinning ? 'Snurrar fram gatuestniska...' : 'Snurra fram ny vild fras!'}</span>
               </button>
             </div>
@@ -4786,7 +4784,7 @@ function SurpriseVibeModal({
           <div style={boxGlass} className="rounded-2xl p-4 flex items-center justify-between gap-3">
             <div>
               <div className="text-xs font-medium text-amber-200 flex items-center gap-1.5">
-                {auroraBoost ? <Sun className="w-4 h-4"/> : <Moon className="w-4 h-4"/>}
+                {auroraBoost ? <Sun className="w-4 h-4" /> : <Moon className="w-4 h-4" />}
                 Telliskivi Super-Aurora {surpriseClaimed ? '✓' : '(+50 XP!)'}
               </div>
               <p className="text-xs text-slate-300 mt-0.5">
@@ -5049,7 +5047,7 @@ function LessonView({
         />
         <div style={cardGlass} className="relative z-10 rounded-3xl max-w-md w-full p-7 text-center space-y-5">
           <div className="flex justify-center">
-            <PaasuMascot 'celebrate'} 'cool' : ? className="w-24 h-24" mood="{youthMode"/>
+            <PaasuMascot className="w-24 h-24" mood={youthMode ? 'cool' : 'celebrate'} />
           </div>
           <div>
             <span className="text-xs font-medium px-3 py-1 rounded-full bg-emerald-500/25 border border-emerald-300/45 text-emerald-200">
@@ -5105,7 +5103,7 @@ function LessonView({
           className="glass-btn p-2.5 rounded-2xl bg-white/10 hover:bg-white/20 border border-white/20 text-slate-200 touch-manipulation"
           title="Avsluta lektion"
         >
-          <X className="w-5 h-5"/>
+          <X className="w-5 h-5" />
         </button>
         <div className="flex-1 h-2.5 rounded-full bg-white/12 overflow-hidden">
           <div
@@ -5114,7 +5112,7 @@ function LessonView({
           />
         </div>
         <span className="px-3 py-1.5 rounded-full bg-rose-500/25 border border-rose-300/45 text-rose-100 text-xs font-medium flex items-center gap-1">
-          <Heart className="w-3.5 h-3.5 fill-current"/> {hearts}
+          <Heart className="w-3.5 h-3.5 fill-current" /> {hearts}
         </span>
       </header>
 
@@ -5125,11 +5123,11 @@ function LessonView({
               {unit.level} • Enhet {unit.number}: {unit.title}
             </span>
             {current.audio && (
-              <SpeakButtons idPrefix="{`ex-${index}::`}" size="sm" text="{current.audio}" voice="{voice}"/>
+              <SpeakButtons text={current.audio} voice={voice} size="sm" idPrefix={`ex-${index}::`} />
             )}
           </div>
 
-          {current.audio && <PronunciationGuideBadge compact text="{current.audio}"/>}
+          {current.audio && <PronunciationGuideBadge text={current.audio} compact />}
 
           <h2 className="text-xl sm:text-2xl font-semibold text-white leading-snug glass-crisp">
             {current.prompt}
@@ -5363,10 +5361,10 @@ function LessonView({
               <div style={subGlass} className="p-4 rounded-2xl space-y-2.5">
                 <div className="flex flex-wrap items-center justify-between gap-2">
                   <div className="text-lg sm:text-xl font-semibold text-sky-200">{current.target}</div>
-                  <SpeakButtons idPrefix="{`spk-${index}::`}" size="sm" text="{current.target}" voice="{voice}"/>
+                  <SpeakButtons text={current.target} voice={voice} size="sm" idPrefix={`spk-${index}::`} />
                 </div>
                 <div className="text-xs text-slate-300">{current.swedish}</div>
-                <PronunciationGuideBadge text="{current.target}"/>
+                <PronunciationGuideBadge text={current.target} />
                 {current.phoneticHint && (
                   <div className="text-xs text-amber-200 pt-0.5">💡 Uttalstips: {current.phoneticHint}</div>
                 )}
@@ -5409,7 +5407,7 @@ function LessonView({
                           style={{ animation: 'micPulseRing 0.9s ease-out infinite' }}
                         />
                       )}
-                      {isRecording ? <Square className="w-4 h-4 fill-current"/> : <Mic className="w-5 h-5"/>}
+                      {isRecording ? <Square className="w-4 h-4 fill-current" /> : <Mic className="w-5 h-5" />}
                     </span>
                     <span>{isRecording ? 'Lyssnar... Klicka för att stoppa' : 'Tryck & läs frasen högt'}</span>
                   </button>
@@ -5487,9 +5485,9 @@ function LessonView({
           >
             <div className="flex items-start gap-3">
               {status.ok ? (
-                <CheckCircle2 className="w-6 h-6 text-emerald-300 shrink-0 mt-0.5"/>
+                <CheckCircle2 className="w-6 h-6 text-emerald-300 shrink-0 mt-0.5" />
               ) : (
-                <XCircle className="w-6 h-6 text-rose-300 shrink-0 mt-0.5"/>
+                <XCircle className="w-6 h-6 text-rose-300 shrink-0 mt-0.5" />
               )}
               <div className="space-y-1">
                 <div className="text-base font-semibold text-white">{status.message}</div>
@@ -5642,9 +5640,9 @@ function CaseLabView({ voice, speakingScores, onSaveSpeakingScore, glassIntensit
                       <div className="text-xs text-amber-200">"{cell.ex}"</div>
                       <div className="text-xs text-slate-300">{cell.svEx}</div>
                     </div>
-                    <SpeakButtons idPrefix="{`case-${selectedNoun.base}-${row.key}::`}" size="sm" text="{cell.ex}" voice="{voice}"/>
+                    <SpeakButtons text={cell.ex} voice={voice} size="sm" idPrefix={`case-${selectedNoun.base}-${row.key}::`} />
                   </div>
-                  <PronunciationGuideBadge compact text="{cell.ex}"/>
+                  <PronunciationGuideBadge text={cell.ex} compact />
                 </div>
               );
             })}
@@ -5681,7 +5679,7 @@ function CaseLabView({ voice, speakingScores, onSaveSpeakingScore, glassIntensit
                     <div className="space-y-1.5 flex-1 min-w-[220px]">
                       <div className="text-lg font-semibold text-white">{ph.et}</div>
                       <div className="text-xs text-slate-300">{ph.sv}</div>
-                      <PronunciationGuideBadge compact text="{ph.et}"/>
+                      <PronunciationGuideBadge text={ph.et} compact />
                       <div className="text-xs text-amber-200">💡 {ph.hint}</div>
                     </div>
                     <div className="flex flex-wrap items-center gap-2">
@@ -5690,7 +5688,7 @@ function CaseLabView({ voice, speakingScores, onSaveSpeakingScore, glassIntensit
                           Bästa: {best}/100
                         </span>
                       )}
-                      <SpeakButtons idPrefix="{`st-${ph.id}::`}" size="sm" text="{ph.et}" voice="{voice}"/>
+                      <SpeakButtons text={ph.et} voice={voice} size="sm" idPrefix={`st-${ph.id}::`} />
                       <button
                         type="button"
                         onClick={() => practiceStudioPhrase(ph)}
@@ -5700,7 +5698,7 @@ function CaseLabView({ voice, speakingScores, onSaveSpeakingScore, glassIntensit
                             : 'bg-indigo-500/30 hover:bg-indigo-500/40 text-white border-indigo-300/45'
                         }`}
                       >
-                        <Mic className="w-3.5 h-3.5"/>
+                        <Mic className="w-3.5 h-3.5" />
                         <span>{isRec ? 'Lyssnar...' : 'Tala'}</span>
                       </button>
                     </div>
@@ -5772,7 +5770,7 @@ function WordbankView({ voice, muted, glassIntensity = 72 }) {
 
       <div className="flex flex-wrap items-center gap-2">
         <div style={subGlass} className="flex-1 min-w-[210px] px-3.5 py-2 rounded-2xl flex items-center gap-2">
-          <Search className="w-4 h-4 text-sky-300"/>
+          <Search className="w-4 h-4 text-sky-300" />
           <input
             type="text"
             value={query}
@@ -5823,7 +5821,7 @@ function WordbankView({ voice, muted, glassIntensity = 72 }) {
           </button>
 
           <div className="flex items-center justify-center gap-3">
-            <SpeakButtons idPrefix="fc::" size="md" text="{currentCard.et}" voice="{voice}"/>
+            <SpeakButtons text={currentCard.et} voice={voice} size="md" idPrefix="fc::" />
             <button
               type="button"
               onClick={() => {
@@ -5865,9 +5863,9 @@ function WordbankView({ voice, muted, glassIntensity = 72 }) {
                   )}
                   <p className="text-xs text-slate-300">{w.note}</p>
                 </div>
-                <SpeakButtons idPrefix="{`wb-${w.et}::`}" size="sm" text="{w.et}" voice="{voice}"/>
+                <SpeakButtons text={w.et} voice={voice} size="sm" idPrefix={`wb-${w.et}::`} />
               </div>
-              <PronunciationGuideBadge compact text="{w.et}"/>
+              <PronunciationGuideBadge text={w.et} compact />
             </div>
           ))}
         </div>
@@ -5927,7 +5925,7 @@ function PaasuAIView({ voice, youthMode = false, glassIntensity = 72 }) {
 
     try {
       const apiKey = "";
-      const apiUrl = `[https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash:generateContent?key=$](https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash:generateContent?key=$){apiKey}`;
+      const apiUrl = `https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash:generateContent?key=${apiKey}`;
 
       const historyText = nextHistory
         .slice(-6)
@@ -6012,7 +6010,7 @@ Svara i JSON-format med exakt dessa fält:
     <div className="space-y-4">
       <div style={cardGlass} className="rounded-3xl p-5 flex flex-wrap items-center justify-between gap-3">
         <div className="flex items-center gap-3">
-          <PaasuMascot 'cool' 'happy'} : ? className="w-12 h-12 shrink-0" mood="{youthMode"/>
+          <PaasuMascot className="w-12 h-12 shrink-0" mood={youthMode ? 'cool' : 'happy'} />
           <div>
             <span className="text-xs font-medium text-sky-300">Interaktiv AI-samtalscoach • A1 & A2</span>
             <h1 className="text-xl font-semibold text-white">Prata estniska med Pääsu</h1>
@@ -6070,10 +6068,10 @@ Svara i JSON-format med exakt dessa fält:
                 <div className="flex flex-wrap items-center justify-between gap-2">
                   <span className="text-sm font-medium">{m.et}</span>
                   {m.role === 'assistant' && (
-                    <SpeakButtons idPrefix="{`ai-${idx}::`}" showSlow="{false}" size="sm" text="{m.et}" voice="{voice}"/>
+                    <SpeakButtons text={m.et} voice={voice} size="sm" showSlow={false} idPrefix={`ai-${idx}::`} />
                   )}
                 </div>
-                {m.role === 'assistant' && <PronunciationGuideBadge compact text="{m.et}"/>}
+                {m.role === 'assistant' && <PronunciationGuideBadge text={m.et} compact />}
                 {showTranslations && m.sv && (
                   <div className="text-xs text-slate-300">{m.sv}</div>
                 )}
@@ -6085,7 +6083,7 @@ Svara i JSON-format med exakt dessa fält:
           ))}
           {sending && (
             <div className="text-xs text-sky-300 flex items-center gap-2">
-              <Loader2 className="w-3.5 h-3.5 animate-spin"/> Pääsu skriver svar på estniska...
+              <Loader2 className="w-3.5 h-3.5 animate-spin" /> Pääsu skriver svar på estniska...
             </div>
           )}
         </div>
@@ -6122,7 +6120,7 @@ Svara i JSON-format med exakt dessa fält:
             }`}
             title="Prata in ditt svar på estniska"
           >
-            <Mic className="w-4 h-4"/>
+            <Mic className="w-4 h-4" />
           </button>
           <input
             type="text"
@@ -6552,7 +6550,15 @@ export default function App() {
     return (
       <div className="tere-glass-root">
         <style>{TERE_GLASS_STYLES}</style>
-        <WelcomeLandingPage accountLabel="{accountLabel}" completedCount="{completedLessons.length}" glassIntensity="{glassIntensity}" isLoggedInPersonal="{isLoggedInPersonal}" onEnterApp="{()" totalLessons="{allLessonIds.length}" voice="{voice}" xp="{xp}"> {
+        <WelcomeLandingPage
+          voice={voice}
+          xp={xp}
+          completedCount={completedLessons.length}
+          totalLessons={allLessonIds.length}
+          isLoggedInPersonal={isLoggedInPersonal}
+          accountLabel={accountLabel}
+          glassIntensity={glassIntensity}
+          onEnterApp={() => {
             playSound('tap', muted);
             setShowWelcome(false);
           }}
@@ -6560,12 +6566,16 @@ export default function App() {
           onOpenVoiceStudio={() => setVoiceModalOpen(true)}
           onOpenMobileGuide={() => setMobileModalOpen(true)}
         />
-        <VoiceSettingsModal isOpen="{voiceModalOpen}" onClose="{()"> setVoiceModalOpen(false)}
+        <VoiceSettingsModal
+          isOpen={voiceModalOpen}
+          onClose={() => setVoiceModalOpen(false)}
           voice={voice}
           micEnabled={micEnabled}
           onToggleMic={() => setMicEnabled(v => !v)}
         />
-        <AuthAccountModal isOpen="{authModalOpen}" onClose="{()"> setAuthModalOpen(false)}
+        <AuthAccountModal
+          isOpen={authModalOpen}
+          onClose={() => setAuthModalOpen(false)}
           user={user}
           cloudHandle={cloudHandle}
           loggedInEmail={loggedInEmail}
@@ -6576,7 +6586,9 @@ export default function App() {
           onEmailAccountSignedIn={handleEmailAccountSignedIn}
           onSignOutAccount={handleSignOutAccount}
         />
-        <MobileInstallModal isOpen="{mobileModalOpen}" onClose="{()"> setMobileModalOpen(false)}
+        <MobileInstallModal
+          isOpen={mobileModalOpen}
+          onClose={() => setMobileModalOpen(false)}
           hasElevenAccess={Boolean(voice.profile.elevenApiKey?.trim()) || voice.isEmelie}
         />
       </div>
@@ -6587,7 +6599,11 @@ export default function App() {
     return (
       <div className="tere-glass-root">
         <style>{TERE_GLASS_STYLES}</style>
-        <LessonView hearts="{hearts}" lesson="{activeLessonInfo.lesson}" onLoseHeart="{()" unit="{activeLessonInfo.unit}"> setHearts(h => Math.max(0, h - 1))}
+        <LessonView
+          lesson={activeLessonInfo.lesson}
+          unit={activeLessonInfo.unit}
+          hearts={hearts}
+          onLoseHeart={() => setHearts(h => Math.max(0, h - 1))}
           onComplete={handleLessonComplete}
           onExit={() => setActiveLessonInfo(null)}
           muted={muted}
@@ -6646,7 +6662,7 @@ export default function App() {
                 title="Klicka på Pääsu..."
                 className="rounded-full transition hover:scale-105 active:scale-95 shrink-0"
               >
-                <PaasuMascot 'cool' 'happy'} 'super' : ? auroraMood="==" className="w-10 h-10" mood="{youthMode" ||/>
+                <PaasuMascot className="w-10 h-10" mood={youthMode || auroraMood === 'super' ? 'cool' : 'happy'} />
               </button>
               {railExpanded && (
                 <div className="truncate">
@@ -6669,7 +6685,7 @@ export default function App() {
               className="glass-btn p-2 rounded-xl bg-white/10 hover:bg-white/20 text-slate-200 shrink-0"
               title="Fäll ihop / veckla ut sidopanel"
             >
-              <PanelLeft className="w-4 h-4"/>
+              <PanelLeft className="w-4 h-4" />
             </button>
           </div>
 
@@ -6683,7 +6699,7 @@ export default function App() {
             title="Snabbhopp (⌘K)"
           >
             <span className="flex items-center gap-2">
-              <Search className="w-4 h-4 shrink-0 text-sky-200"/>
+              <Search className="w-4 h-4 shrink-0 text-sky-200" />
               {railExpanded && <span>Snabbhopp...</span>}
             </span>
             {railExpanded && <span className="px-1.5 py-0.5 rounded bg-black/40 text-[10px]">⌘K</span>}
@@ -6708,7 +6724,7 @@ export default function App() {
                   }`}
                   title={item.label}
                 >
-                  <Icon ${active 'text-amber-200' 'text-sky-200'}`} : ? className="{`w-4" h-4 shrink-0/>
+                  <Icon className={`w-4 h-4 shrink-0 ${active ? 'text-amber-200' : 'text-sky-200'}`} />
                   {railExpanded && <span className="truncate">{item.label}</span>}
                 </button>
               );
@@ -6724,7 +6740,7 @@ export default function App() {
             title="Installera på mobil & iPad"
           >
             <span className="flex items-center gap-2">
-              <Smartphone className="w-4 h-4 shrink-0 text-sky-300"/>
+              <Smartphone className="w-4 h-4 shrink-0 text-sky-300" />
               {railExpanded && <span>Mobil & iPad</span>}
             </span>
             {railExpanded && <span className="text-[11px] text-sky-200">App</span>}
@@ -6737,7 +6753,7 @@ export default function App() {
             title="Hemlig överraskning!"
           >
             <span className="flex items-center gap-2">
-              <Gift className="w-4 h-4 text-amber-200 shrink-0"/>
+              <Gift className="w-4 h-4 text-amber-200 shrink-0" />
               {railExpanded && <span>Vibe-maskin</span>}
             </span>
             {railExpanded && <span className="text-[11px] px-1.5 py-0.5 rounded-full bg-white/15">🎁</span>}
@@ -6750,7 +6766,7 @@ export default function App() {
             title="Visa välkomstsidan"
           >
             <span className="flex items-center gap-2">
-              <Home className="w-4 h-4 shrink-0 text-amber-200"/>
+              <Home className="w-4 h-4 shrink-0 text-amber-200" />
               {railExpanded && <span>Välkomstsida</span>}
             </span>
           </button>
@@ -6762,7 +6778,7 @@ export default function App() {
             title="Konto & Synk"
           >
             <span className="flex items-center gap-2 truncate">
-              {isLoggedInPersonal ? <Cloud className="w-4 h-4 text-emerald-300 shrink-0"/> : <LogIn className="w-4 h-4 text-sky-300 shrink-0"/>}
+              {isLoggedInPersonal ? <Cloud className="w-4 h-4 text-emerald-300 shrink-0" /> : <LogIn className="w-4 h-4 text-sky-300 shrink-0" />}
               {railExpanded && <span className="truncate">{isLoggedInPersonal ? accountLabel : 'Logga in'}</span>}
             </span>
             {railExpanded && <span className="text-[11px] text-emerald-300">{isLoggedInPersonal ? 'Inloggad' : 'Spara'}</span>}
@@ -6786,12 +6802,12 @@ export default function App() {
                 className="glass-btn flex items-center gap-2.5 text-left px-2 py-1 rounded-2xl touch-manipulation"
               >
                 <span className="lg:hidden">
-                  <PaasuMascot 'cool' 'happy'} : ? className="w-8 h-8" mood="{youthMode"/>
+                  <PaasuMascot className="w-8 h-8" mood={youthMode ? 'cool' : 'happy'} />
                 </span>
                 <div>
                   <div className="text-sm font-semibold text-white flex items-center gap-1.5 glass-crisp">
                     <span>Tere! A1–A2</span>
-                    <ChevronDown ${pillExpanded ''}`} 'rotate-180' : ? className="{`w-4" duration-300 h-4 text-amber-200 transition-transform/>
+                    <ChevronDown className={`w-4 h-4 text-amber-200 transition-transform duration-300 ${pillExpanded ? 'rotate-180' : ''}`} />
                   </div>
                   <div className="text-[11px] text-sky-200 hidden sm:block">
                     Tryck för röstlås, glaseffekt & ljusläge
@@ -6806,7 +6822,7 @@ export default function App() {
                   className="glass-btn px-2.5 py-1.5 rounded-full bg-white/10 hover:bg-white/20 border border-white/20 text-xs font-medium text-sky-100 inline-flex items-center gap-1 touch-manipulation"
                   title="Installera på mobil & iPad"
                 >
-                  <Smartphone className="w-3.5 h-3.5 text-sky-300"/>
+                  <Smartphone className="w-3.5 h-3.5 text-sky-300" />
                   <span className="hidden md:inline">Mobil</span>
                 </button>
 
@@ -6820,7 +6836,7 @@ export default function App() {
                   }`}
                   title="Estnisk röst & uttal"
                 >
-                  {voice.profile.approved ? <Lock className="w-3.5 h-3.5 text-emerald-300"/> : <Volume2 className="w-3.5 h-3.5"/>}
+                  {voice.profile.approved ? <Lock className="w-3.5 h-3.5 text-emerald-300" /> : <Volume2 className="w-3.5 h-3.5" />}
                   <span className="hidden md:inline">{voice.profile.approved ? 'Röst låst' : 'Estnisk röst'}</span>
                 </button>
 
@@ -6830,20 +6846,20 @@ export default function App() {
                   className="glass-btn px-2.5 py-1.5 rounded-full bg-white/10 hover:bg-white/20 border border-white/20 text-xs font-medium text-amber-100 inline-flex items-center gap-1 touch-manipulation"
                   title="Snabbhopp (⌘K)"
                 >
-                  <Command className="w-3.5 h-3.5 text-amber-300"/>
+                  <Command className="w-3.5 h-3.5 text-amber-300" />
                   <span className="hidden sm:inline">⌘K</span>
                 </button>
 
                 <span className="px-2.5 py-1.5 rounded-full bg-orange-500/22 border border-orange-300/40 text-orange-100 text-xs font-medium inline-flex items-center gap-1">
-                  <Flame className="w-3.5 h-3.5"/> {streak}
+                  <Flame className="w-3.5 h-3.5" /> {streak}
                 </span>
 
                 <span className="px-2.5 py-1.5 rounded-full bg-amber-400/22 border border-amber-300/40 text-amber-100 text-xs font-medium inline-flex items-center gap-1">
-                  <Star className="w-3.5 h-3.5 fill-amber-300 text-amber-300"/> {xp}
+                  <Star className="w-3.5 h-3.5 fill-amber-300 text-amber-300" /> {xp}
                 </span>
 
                 <span className="px-2.5 py-1.5 rounded-full bg-rose-500/22 border border-rose-300/40 text-rose-100 text-xs font-medium inline-flex items-center gap-1">
-                  <Heart className="w-3.5 h-3.5 fill-current"/> {hearts}
+                  <Heart className="w-3.5 h-3.5 fill-current" /> {hearts}
                 </span>
 
                 <button
@@ -6851,7 +6867,7 @@ export default function App() {
                   onClick={() => setAuthModalOpen(true)}
                   className="lg:hidden glass-btn px-2.5 py-1.5 rounded-full bg-white/12 border border-white/20 text-xs font-medium text-white inline-flex items-center gap-1 touch-manipulation"
                 >
-                  {isLoggedInPersonal ? <Cloud className="w-3.5 h-3.5 text-emerald-300"/> : <LogIn className="w-3.5 h-3.5 text-sky-300"/>}
+                  {isLoggedInPersonal ? <Cloud className="w-3.5 h-3.5 text-emerald-300" /> : <LogIn className="w-3.5 h-3.5 text-sky-300" />}
                 </button>
               </div>
             </div>
@@ -6868,7 +6884,7 @@ export default function App() {
                   className="glass-btn p-3 rounded-2xl text-left"
                 >
                   <div className="text-xs font-medium text-sky-200 flex items-center gap-1.5">
-                    {voice.profile.approved ? <ShieldCheck className="w-4 h-4 text-emerald-300"/> : <Volume2 className="w-4 h-4"/>}
+                    {voice.profile.approved ? <ShieldCheck className="w-4 h-4 text-emerald-300" /> : <Volume2 className="w-4 h-4" />}
                     <span>{voice.profile.approved ? 'Uttal godkänt & låst' : 'Konfigurera estnisk röst'}</span>
                   </div>
                   <div className="text-xs text-white mt-1 truncate">{voice.activeLabel}</div>
@@ -6902,7 +6918,7 @@ export default function App() {
                 <div style={tileGlass} className="p-3 rounded-2xl flex flex-col justify-center gap-1.5">
                   <div className="flex items-center justify-between text-xs">
                     <span className="text-sky-200 flex items-center gap-1">
-                      <Sliders className="w-3.5 h-3.5"/> Glas-frosteffekt
+                      <Sliders className="w-3.5 h-3.5" /> Glas-frosteffekt
                     </span>
                     <span className="text-white font-medium">{glassIntensity}%</span>
                   </div>
@@ -6924,11 +6940,11 @@ export default function App() {
           <div className="max-w-4xl w-full mx-auto px-4 sm:px-6 pt-2">
             <div className="p-3 rounded-2xl bg-amber-500/20 border border-amber-300/40 text-xs text-amber-100 flex items-center justify-between gap-2">
               <span className="flex items-center gap-2">
-                <AlertCircle className="w-4 h-4 shrink-0 text-amber-300"/>
+                <AlertCircle className="w-4 h-4 shrink-0 text-amber-300" />
                 {voice.errorMsg}
               </span>
               <button type="button" onClick={voice.clearError} className="p-1 rounded-lg hover:bg-white/10">
-                <X className="w-4 h-4"/>
+                <X className="w-4 h-4" />
               </button>
             </div>
           </div>
@@ -6980,7 +6996,7 @@ export default function App() {
                     onClick={() => setSurpriseOpen(true)}
                     className="glass-btn glass-btn-auto-sheen px-4 py-2.5 rounded-2xl bg-gradient-to-r from-sky-400 via-cyan-300 to-amber-300 text-slate-950 font-medium text-xs inline-flex items-center gap-1.5 shadow-lg touch-manipulation"
                   >
-                    <Gift className="w-4 h-4"/> Vibe-maskin
+                    <Gift className="w-4 h-4" /> Vibe-maskin
                   </button>
                 </div>
               </div>
@@ -7059,7 +7075,7 @@ export default function App() {
                           }}
                           className="glass-btn px-3.5 py-2 rounded-2xl bg-white/10 hover:bg-white/20 border border-white/25 text-xs font-medium text-sky-200 inline-flex items-center gap-1.5 touch-manipulation"
                         >
-                          <HelpCircle className="w-4 h-4"/> Grammatikguide
+                          <HelpCircle className="w-4 h-4" /> Grammatikguide
                         </button>
                       </div>
 
@@ -7094,7 +7110,7 @@ export default function App() {
                                     ? 'bg-sky-500/30 text-sky-100 border border-sky-300/45'
                                     : 'bg-white/10 text-slate-400'
                                 }`}>
-                                  {isCompleted ? <Check className="w-4 h-4"/> : unlocked ? lIdx + 1 : <Lock className="w-3.5 h-3.5"/>}
+                                  {isCompleted ? <Check className="w-4 h-4" /> : unlocked ? lIdx + 1 : <Lock className="w-3.5 h-3.5" />}
                                 </span>
 
                                 <span className="text-xs font-medium text-amber-200">+{lesson.xp} XP</span>
@@ -7108,7 +7124,7 @@ export default function App() {
                                   <span>{lesson.exercises.length} övningar</span>
                                   {unlocked && (
                                     <span className="text-sky-300 inline-flex items-center gap-0.5">
-                                      {isCompleted ? 'Repetera' : 'Starta'} <ChevronRight className="w-3.5 h-3.5"/>
+                                      {isCompleted ? 'Repetera' : 'Starta'} <ChevronRight className="w-3.5 h-3.5" />
                                     </span>
                                   )}
                                 </div>
@@ -7125,7 +7141,10 @@ export default function App() {
           )}
 
           {tab === 'cases' && (
-            <CaseLabView onSaveSpeakingScore="{(id," speakingScores="{speakingScores}" voice="{voice}"> {
+            <CaseLabView
+              voice={voice}
+              speakingScores={speakingScores}
+              onSaveSpeakingScore={(id, sc) => {
                 setSpeakingScores(prev => ({
                   ...prev,
                   [id]: Math.max(prev[id] || 0, sc)
@@ -7136,18 +7155,26 @@ export default function App() {
           )}
 
           {tab === 'words' && (
-            <WordbankView glassIntensity="{glassIntensity}" muted="{muted}" voice="{voice}"/>
+            <WordbankView
+              voice={voice}
+              muted={muted}
+              glassIntensity={glassIntensity}
+            />
           )}
 
           {tab === 'ai' && (
-            <PaasuAIView glassIntensity="{glassIntensity}" voice="{voice}" youthMode="{youthMode}"/>
+            <PaasuAIView
+              voice={voice}
+              youthMode={youthMode}
+              glassIntensity={glassIntensity}
+            />
           )}
 
           {tab === 'profile' && (
             <div className="space-y-5">
               <div style={fusionGlass} className="rounded-3xl p-5 sm:p-6 flex flex-wrap items-center justify-between gap-4">
                 <div className="flex items-center gap-3.5">
-                  <PaasuMascot 'cool' 'happy'} : ? className="w-14 h-14" mood="{youthMode"/>
+                  <PaasuMascot className="w-14 h-14" mood={youthMode ? 'cool' : 'happy'} />
                   <div>
                     <h1 className="text-xl sm:text-2xl font-semibold text-white">
                       {isLoggedInPersonal ? accountLabel : 'Gästprofil'}
@@ -7326,7 +7353,7 @@ export default function App() {
                   active ? 'bg-white text-slate-950' : 'text-slate-100 hover:bg-white/15'
                 }`}
               >
-                <Icon className="w-4 h-4"/>
+                <Icon className="w-4 h-4" />
                 <span className="hidden sm:inline">{item.label}</span>
               </button>
             );
@@ -7341,7 +7368,7 @@ export default function App() {
             className="glass-btn w-11 h-11 rounded-full bg-gradient-to-tr from-sky-400 via-cyan-300 to-amber-300 text-slate-950 flex items-center justify-center shadow-[0_0_22px_rgba(56,189,248,0.55)] border border-white/80 touch-manipulation"
             title="Snabbmeny"
           >
-            <Plus ${quickDockOpen ''}`} 'rotate-45' : ? className="{`w-5" duration-300 h-5 transition-transform/>
+            <Plus className={`w-5 h-5 transition-transform duration-300 ${quickDockOpen ? 'rotate-45' : ''}`} />
           </button>
 
           {navItems.slice(2, 4).map(item => {
@@ -7359,7 +7386,7 @@ export default function App() {
                   active ? 'bg-white text-slate-950' : 'text-slate-100 hover:bg-white/15'
                 }`}
               >
-                <Icon className="w-4 h-4"/>
+                <Icon className="w-4 h-4" />
                 <span className="hidden sm:inline">{item.label}</span>
               </button>
             );
@@ -7375,7 +7402,7 @@ export default function App() {
               tab === 'profile' ? 'bg-white text-slate-950' : 'text-slate-100 hover:bg-white/15'
             }`}
           >
-            <User className="w-4 h-4"/>
+            <User className="w-4 h-4" />
           </button>
         </nav>
       </div>
@@ -7402,7 +7429,7 @@ export default function App() {
                 onClick={() => setGuideUnit(null)}
                 className="glass-btn p-2 rounded-xl bg-white/10 hover:bg-white/20 text-white"
               >
-                <X className="w-5 h-5"/>
+                <X className="w-5 h-5" />
               </button>
             </div>
 
@@ -7439,7 +7466,7 @@ export default function App() {
             onClick={(e) => e.stopPropagation()}
           >
             <div className="flex items-center gap-2 px-3.5 py-2.5 rounded-2xl bg-white/10 border border-white/20">
-              <Search className="w-4 h-4 text-amber-300"/>
+              <Search className="w-4 h-4 text-amber-300" />
               <input
                 type="text"
                 value={paletteQuery}
@@ -7449,7 +7476,7 @@ export default function App() {
                 autoFocus
               />
               <button type="button" onClick={() => setPaletteOpen(false)} className="text-slate-300 hover:text-white">
-                <X className="w-4 h-4"/>
+                <X className="w-4 h-4" />
               </button>
             </div>
 
@@ -7477,13 +7504,17 @@ export default function App() {
         </div>
       )}
 
-      <VoiceSettingsModal isOpen="{voiceModalOpen}" onClose="{()"> setVoiceModalOpen(false)}
+      <VoiceSettingsModal
+        isOpen={voiceModalOpen}
+        onClose={() => setVoiceModalOpen(false)}
         voice={voice}
         micEnabled={micEnabled}
         onToggleMic={() => setMicEnabled(v => !v)}
       />
 
-      <AuthAccountModal isOpen="{authModalOpen}" onClose="{()"> setAuthModalOpen(false)}
+      <AuthAccountModal
+        isOpen={authModalOpen}
+        onClose={() => setAuthModalOpen(false)}
         user={user}
         cloudHandle={cloudHandle}
         loggedInEmail={loggedInEmail}
@@ -7495,11 +7526,15 @@ export default function App() {
         onSignOutAccount={handleSignOutAccount}
       />
 
-      <MobileInstallModal isOpen="{mobileModalOpen}" onClose="{()"> setMobileModalOpen(false)}
+      <MobileInstallModal
+        isOpen={mobileModalOpen}
+        onClose={() => setMobileModalOpen(false)}
         hasElevenAccess={Boolean(voice.profile.elevenApiKey?.trim()) || voice.isEmelie}
       />
 
-      <SurpriseVibeModal isOpen="{surpriseOpen}" onClose="{()"> setSurpriseOpen(false)}
+      <SurpriseVibeModal
+        isOpen={surpriseOpen}
+        onClose={() => setSurpriseOpen(false)}
         voice={voice}
         muted={muted}
         auroraBoost={auroraMood === 'super'}
@@ -7509,7 +7544,7 @@ export default function App() {
         onTriggerConfetti={triggerConfetti}
       />
 
-      <ConfettiOverlay active="{confettiActive}"/>
+      <ConfettiOverlay active={confettiActive} />
     </div>
   );
 }
